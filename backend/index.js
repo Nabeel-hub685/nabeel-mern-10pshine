@@ -12,6 +12,8 @@ import config from "./config.json" with { type: "json" };
 import { User } from "./models/user-model.js";
 import { Note } from "./models/note-model.js";
 import { authenticateToken } from "./utilities.js";
+import sendEmail from "./email.js";
+
 
 const app = express();
 
@@ -345,6 +347,73 @@ app.get("/search-notes", authenticateToken, async (req, res) => {
     } catch (error) {
         return res.status(500).json({ error: true, message: "Internal Server Error while searching notes!" });
     }
+});
+
+// 1. Forgot Password API - User email bhejega aur hum OTP bhejenge
+app.post("/forget-password", async (req, res) => {
+    const { email } = req.body;
+
+    if (!email) {
+        return res.status(400).json({ error: true, message: "Email is required" });
+    }
+
+    // Checking user exist karta hai ya nahi
+    const user = await User.findOne({ email });
+    if (!user) {
+        return res.status(404).json({ error: true, message: "User not found with this email" });
+    }
+
+    // 6-digit random OTP generation
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+
+    // Database mein save karrha (10 minutes validity ke liye)
+    user.otp = otp;
+    user.otpExpires =new Date(Date.now() + 15 * 60 * 1000); 
+    await user.save();
+
+    try {
+        await sendEmail({
+            email: user.email,
+            subject: 'Password Reset OTP - Notes App',
+            message: `Vro ! Your OTP for password reset is: ${otp}. This OTP will expire in 10 minutes!! \n Come on hurry up!`
+        });
+
+        return res.json({ error: false, message: "OTP sent to your email! Please check your inbox." });
+    } catch (err) {
+        // Agar email fail ho jaye toh database se OTP saaf kar dein
+        user.otp = undefined;
+        user.otpExpires = undefined;
+        await user.save();
+        return res.status(500).json({ error: true, message: "Error sending email. Please try again later." });
+    }
+});
+
+// 2. Reset Password API - OTP check karke password badlengy
+app.post("/reset-password", async (req, res) => {
+    const { email, otp, newPassword } = req.body;
+
+    if (!email || !otp || !newPassword) {
+        return res.status(400).json({ error: true, message: "All fields are required" });
+    }
+
+    // User dhondain aur OTP match karein
+    const user = await User.findOne({ 
+        email, 
+        otp, 
+        otpExpires: { $gt: Date.now() } // Checking ke OTP expire na hua ho
+    });
+
+    if (!user) {
+        return res.status(400).json({ error: true, message: "Invalid OTP or OTP has expired" });
+    }
+
+    // Password update 
+    user.password = newPassword; 
+    user.otp = undefined; // OTP saaf kardengy
+    user.otpExpires = undefined;
+    await user.save();
+
+    return res.json({ error: false, message: "Password reset successful! You can now login with your new password." });
 });
 
 app.listen(5000, () => {
