@@ -7,20 +7,21 @@ import SearchBar from '../SearchBar/SearchBar';
 
 export default function NavBar({ userInfo , searchHandler} ) {
 
-   console.log(searchHandler)
+  
     const [query, setQuery] = useState("")
 
-    
+   
     useEffect(() => {
      
         const delayDebounceFn = setTimeout(() => {
             
-            searchHandler(query);
+            searchHandler?.(query);
         }, 300); 
 
         
         return () => clearTimeout(delayDebounceFn);
     }, [query]);
+
     
 
     const onClearSearch = ()=>{

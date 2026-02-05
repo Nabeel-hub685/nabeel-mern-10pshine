@@ -93,14 +93,14 @@ const navigate = useNavigate();
 
 
             {/* name */}
-            <input type="text" placeholder='Enter your UserName!' autoComplete="off" className='w-full text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none'
+            <input type="text" placeholder='Enter your UserName!' autoComplete="off" className='w-full text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none focus:border-blue-600'
 
               value={name}
               onChange={(e) => { setName(e.target.value) }}
             />
 
             {/* email  */}
-            <input type="text" placeholder='Enter your Email!' autoComplete="off" className='w-full text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none'
+            <input type="text" placeholder='Enter your Email!' autoComplete="off" className='w-full text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none focus:border-blue-600'
 
               value={email}
               onChange={(e) => { setEmail(e.target.value) }}
