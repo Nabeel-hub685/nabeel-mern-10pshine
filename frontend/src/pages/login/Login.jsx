@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom'
 import { API_BASE_URL } from '../../utils/contants';
 
 
-export default function Login({showToastMsgHandler}) {
+export default function Login({ showToastMsgHandler }) {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -51,8 +51,8 @@ export default function Login({showToastMsgHandler}) {
       const data = await response.json();
 
       if (response.ok && !data.error) {
-       
-         
+
+
 
         showToastMsgHandler(`Welcome back ${data.name}!`, "add");
         //  Token ko LocalStorage mein save karrhy
@@ -89,7 +89,7 @@ export default function Login({showToastMsgHandler}) {
             <h4 className='text-2xl mb-7'>Login</h4>
 
             {/* email here */}
-            <input type="text" placeholder='Enter your Email!' autoComplete="off" className='w-full text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none'
+            <input type="text" placeholder='Enter your Email!' autoComplete="off" className='w-full focus:border-blue-600 text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none'
 
               value={email}
               onChange={(e) => { setEmail(e.target.value) }}
@@ -99,6 +99,12 @@ export default function Login({showToastMsgHandler}) {
             <PasswordInput value={password}
               onChange={(e) => { setPassword(e.target.value) }}
             />
+            {/* Forgot Password Link */}
+            <div className='flex justify-end mt-1 mb-2 mr-6'>
+              <Link to="/forget-password" title='Forgot Password' className='font-medium text-sm underline  text-blue-600 my-1 hover:text-blue-700 transition-all'>
+                Forgot Password?
+              </Link>
+            </div>
 
             {/* validation para ! */}
             {error && <p className='text-red-500 text-[13px] pb-1 ml-[8px]'> {error}</p>}
@@ -109,7 +115,7 @@ export default function Login({showToastMsgHandler}) {
 
 
             <p className='text-sm text-center mt-4 whitespace-pre-wrap'> Not registered yet?{"      "}
-              <Link to="/signup" className="font-medium text-primary underline  text-blue-600 my-1 ">
+              <Link to="/signup" className="font-medium  underline  text-blue-600 my-1 ">
                 Create an Account!
               </Link>
 

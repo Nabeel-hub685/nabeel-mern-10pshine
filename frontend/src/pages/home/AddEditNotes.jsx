@@ -4,7 +4,7 @@ import { MdClose } from 'react-icons/md'
 import { API_BASE_URL } from '../../utils/contants'
 
 
-export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, setNotes, type, getAllNotes, showToastMsgHandler })  {
+export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, setNotes, type, getAllNotes, showToastMsgHandler }) {
 
     const [tags, setTags] = useState(noteData ? noteData.tags : [])
     const [content, setContent] = useState(noteData ? noteData.content : "")
@@ -159,9 +159,6 @@ export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, set
             >{type === "add" ? "Add" : "Update Note"} </button>
 
         </div>
-
-
-
 
     )
 }

@@ -287,18 +287,18 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
             backgroundColor: "rgba(0,0,0,0.6)", // Background andhera karne ke liye
           },
         }}
-        className="w-[40%] max-h-[90%] bg-white rounded mx-auto mt-15 p-10 overflow-auto relative"
+        className="w-[40%] max-h-[80%] bg-white rounded mx-auto mt-15 p-10 overflow-auto relative"
       >
         <button
           className="absolute top-4 right-4 text-slate-400 hover:text-red-500"
           onClick={() => setViewNote({ isShown: false, data: null })}
         >
-          <IoMdClose className="text-2xl hover:text-black" />
+          <IoMdClose className="text-2xl hover:text-black hover:cursor-pointer" />
         </button>
 
         <div className="flex flex-col gap-2">
           <h2 className="text-2xl font-bold text-slate-800">{viewNote.data?.title}</h2>
-          <span className="text-xs text-slate-500">
+          <span className="text-[15px] text-slate-500">
             {viewNote.data?.createdAt ? formatDate(viewNote.data.createdAt) : ""}
           </span>
 
