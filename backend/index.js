@@ -9,12 +9,7 @@ import jwt from "jsonwebtoken";
 
 // Local imports
 import config from "./config.json" with { type: "json" };
-import { User } from "./models/user-model.js";
-import { Note } from "./models/note-model.js";
-import { authenticateToken } from "./Utilities/utilities.js";
-import sendEmail from "./Utilities/email.js";
-import { createAccount, login, resetPassword } from "./controllers/authController.js";
-import { addNote } from "./controllers/noteController.js";
+
 import authRoutes from "./routes/authRoutes.js";
 import noteRoutes from "./routes/noteRoutes.js";
 
