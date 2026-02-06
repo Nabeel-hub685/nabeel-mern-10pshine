@@ -287,7 +287,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
             backgroundColor: "rgba(0,0,0,0.6)", // Background andhera karne ke liye
           },
         }}
-        className="w-[40%] max-h-[90%] bg-white rounded mx-auto mt-15 p-10 overflow-auto relative"
+        className="w-[40%] max-h-[80%] bg-white rounded mx-auto mt-15 p-10 overflow-auto relative"
       >
         <button
           className="absolute top-4 right-4 text-slate-400 hover:text-red-500"

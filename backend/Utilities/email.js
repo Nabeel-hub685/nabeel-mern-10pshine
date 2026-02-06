@@ -6,7 +6,7 @@ const sendEmail = async (options) => {
     service: 'Gmail',
     auth: {
       user: process.env.EMAIL_USER, 
-      pass: process.env.EMAIL_PASSWORD, // App Password yahan aayega
+      pass: process.env.EMAIL_PASSWORD, 
     },
   });
 
