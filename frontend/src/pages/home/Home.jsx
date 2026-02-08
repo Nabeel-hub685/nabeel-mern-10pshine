@@ -34,7 +34,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
 
   const navigate = useNavigate();
 
-   const formatDate = (dateString) => {
+  const formatDate = (dateString) => {
     const date = new Date(dateString); // DB ki string ko date banaany k lyr
 
     return date.toLocaleDateString('en-GB', {
@@ -208,7 +208,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
       {notes.length > 0 ? (
         <div className='container mx-auto px-14 py-8 '>
 
-          <div className='grid grid-cols-3 gap-4'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 '>
 
 
 
@@ -238,7 +238,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
       ) : (<EmptyCard setOpenAddEditModal={setOpenAddEditModal} />)}
 
 
-      <button className='w-16 h-16 flex items-center justify-center rounded-2xl bg-blue-600 absolute right-3 bottom-3 hover:bg-blue-700  drop-shadow cursor-pointer transition-all ease-in-out duration-300 '
+      <button className='w-16 h-16 flex items-center justify-center rounded-2xl bg-blue-600 absolute right-3 bottom-3 hover:bg-blue-700  drop-shadow cursor-pointer transition-all ease-in-out duration-300 fixed '
         onClick={() => {
           setOpenAddEditModal({
             isShown: true,
@@ -261,6 +261,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
         style={{
           overlay: {
             backgroundColor: "rgba(0,0,0,0.6)",
+             zIndex: 999,
           },
         }}
 
@@ -279,42 +280,51 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
 
 
       {/* for viewing note details */}
+
       <Modal
         isOpen={viewNote.isShown}
         onRequestClose={() => setViewNote({ isShown: false, data: null })}
         style={{
           overlay: {
-            backgroundColor: "rgba(0,0,0,0.6)", // Background andhera karne ke liye
+            backgroundColor: "rgba(0,0,0,0.6)",
+            zIndex: 999,
           },
         }}
-        className="w-[40%] max-h-[80%] bg-white rounded mx-auto mt-15 p-10 overflow-auto relative"
+       
+        className="w-[90%] md:w-[60%] lg:w-[45%] max-h-[85%] bg-white rounded-lg mx-auto mt-20 p-6 md:p-10 overflow-auto relative shadow-2xl"
       >
         <button
-          className="absolute top-4 right-4 text-slate-400 hover:text-red-500"
+          className="absolute top-4 right-4 text-slate-400 hover:text-black transition-colors"
           onClick={() => setViewNote({ isShown: false, data: null })}
         >
-          <IoMdClose className="text-2xl hover:text-black hover:cursor-pointer" />
+          <IoMdClose className="text-2xl hover:cursor-pointer" />
         </button>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-2xl font-bold text-slate-800">{viewNote.data?.title}</h2>
-          <span className="text-[15px] text-slate-500">
+          <h2 className="text-2xl font-bold text-slate-800 break-words">{viewNote.data?.title}</h2>
+          <span className="text-[16] text-slate-600">
             {viewNote.data?.createdAt ? formatDate(viewNote.data.createdAt) : ""}
           </span>
 
-          <p className="text-slate-600 text-sm leading-relaxed mt-4 whitespace-pre-wrap">
-            {viewNote.data?.content}
-          </p>
+          {/* Content Area with Proper Wrapping */}
+          <div className="mt-4 border-t border-slate-100 pt-4">
+            <div
+              className="text-slate-600 text-sm leading-relaxed break-words whitespace-normal quill-content"
+              dangerouslySetInnerHTML={{ __html: viewNote.data?.content || "" }}
+             
+            />
+          </div>
 
-          <div className="flex gap-2 mt-4 flex-wrap">
+          <div className="flex gap-2 mt-6 flex-wrap">
             {viewNote.data?.tags.map((tag, index) => (
-              <span key={index} className="text-blue-600 text-xs bg-blue-50 px-2 py-1 rounded">
+              <span key={index} className="text-blue-600 text-xs bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
                 #{tag}
               </span>
             ))}
           </div>
         </div>
       </Modal>
+
 
       <ToastMessage
 

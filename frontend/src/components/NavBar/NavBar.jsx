@@ -48,7 +48,7 @@ export default function NavBar({ userInfo , searchHandler} ) {
     return (
         
         <>
-        <div className="bg-white flex items-center justify-between px-[36px] py-[6px] gap-2 drop-shadow  sticky top-0  ">
+        <div className="bg-white flex items-center justify-between px-[36px] py-[6px] gap-2 drop-shadow  sticky top-0 w-full z-100"> 
             <h1 className='text-[27px] font-bold  text-blue-600 py-2'>
                   Notes! 
             </h1>
