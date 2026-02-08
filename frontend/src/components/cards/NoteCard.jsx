@@ -26,9 +26,9 @@ export default function NoteCard({ title, date, content, tags, isPinned, onEdit,
           className='leading-relaxed whitespace-pre-line line-clamp-2'
           style={{
             display: '-webkit-box',
-            WebkitLineClamp: '2', // Sirf 2 lines dikhayega
+            WebkitLineClamp: '2', // Sirf 2 lines dikharhy
             WebkitBoxOrient: 'vertical',
-            maxHeight: '2.8rem', // Is se zyada height nahi badhegi
+            maxHeight: '2.8rem', // Is se zyada height nahi badhaani
           }}
           dangerouslySetInnerHTML={{
             __html: content?.length > 80 ? content.slice(0, 80) + "..." : content
