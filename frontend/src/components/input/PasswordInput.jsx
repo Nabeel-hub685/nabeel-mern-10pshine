@@ -13,7 +13,7 @@ export default function PasswordInput({ value, onChange, placeholder }) {
         <div className='flex items-center bg-transparent border-[1.5px] border-slate-200 px-5 rounded mb-3   focus-within:border-blue-600'>
             <input
              className='w-full text-sm bg-transparent py-3  rounded outline-none '
-             placeholder='Enter Password'
+             placeholder={placeholder} 
                 value={value}
                 onChange={onChange}
                 type={isShowPassword ? "text" : "password"}

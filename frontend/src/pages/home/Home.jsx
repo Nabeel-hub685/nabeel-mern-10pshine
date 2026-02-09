@@ -203,7 +203,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
   return (
     // <div >THis is home component!! </div>
     <>
-      <NavBar userInfo={userInfo} searchHandler={searchHandler} />
+      <NavBar userInfo={userInfo} searchHandler={searchHandler} isSearchNeeded={true} />
 
       {notes.length > 0 ? (
         <div className='container mx-auto px-14 py-8 '>

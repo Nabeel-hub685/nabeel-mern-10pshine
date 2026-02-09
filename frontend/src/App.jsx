@@ -10,6 +10,7 @@ import { useState } from "react";
 import Login from "./pages/login/Login";
 import ResetPassword from "./pages/Reset password/ResetPassword";
 import ForgetPassword from "./pages/forget password/ForgetPassword";
+import UpdateProfile from "./pages/Update Profile/UpdateProfile";
 
 
 function App() {
@@ -53,7 +54,9 @@ function App() {
      <Route path='/signUp' element={<SignUP showToastMsgHandler={showToastMsgHandler}/>} />
      <Route path='/login' element={<Login showToastMsgHandler={showToastMsgHandler}/>} />
      <Route path='/forget-password' element={<ForgetPassword />} />
-     <Route path='/reset-password' element={<ResetPassword  showToastMsgHandler={showToastMsgHandler}/>} />
+     <Route path='/reset-password' element={<ResetPassword  showToastMsgHandler={showToastMsgHandler}/>}/>
+     <Route path='/update-profile' element={<UpdateProfile showToastMsgHandler={showToastMsgHandler} showToastMsg={showToastMsg} CloseToastHandler={closeToastHandler}/>} />
+      
     </Routes>
     
   </Router>
