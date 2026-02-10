@@ -5,10 +5,10 @@ import SearchBar from '../SearchBar/SearchBar';
 
 
 
-export default function NavBar({ userInfo , searchHandler} ) {
+export default function NavBar({ userInfo, searchHandler, isSearchNeeded, showSettings = true }) {
+    
 
-  
-    const [query, setQuery] = useState("")
+     const [query, setQuery] = useState("")
 
    
     useEffect(() => {
@@ -16,7 +16,7 @@ export default function NavBar({ userInfo , searchHandler} ) {
         const delayDebounceFn = setTimeout(() => {
             
             searchHandler?.(query);
-        }, 300); 
+        }, 250); 
 
         
         return () => clearTimeout(delayDebounceFn);
@@ -44,28 +44,36 @@ export default function NavBar({ userInfo , searchHandler} ) {
         setQuery(e.target.value);
         
     }
-    
+
     return (
-        
-        <>
-        <div className="bg-white flex items-center justify-between px-[36px] py-[6px] gap-2 drop-shadow  sticky top-0  ">
-            <h1 className='text-[27px] font-bold  text-blue-600 py-2'>
-                  Notes! 
+        <div className="bg-white flex items-center justify-between px-[36px] py-[6px] gap-2 drop-shadow sticky top-0 w-full z-100"> 
+            <h1 className='text-[27px] font-bold text-blue-600 py-2'>
+                Notes! 
             </h1>
 
-            {userInfo &&
-            <SearchBar value={query}
-             onChange={onChange}
-             onClearSearch={onClearSearch}
-             />}
+            {(userInfo && isSearchNeeded) && (
+                <SearchBar 
+                    value={query}
+                    onChange={onChange}
+                    onClearSearch={onClearSearch}
+                />
+            )}
 
-             {userInfo &&
-            <ProfileInfo userInfo={userInfo} onLogOut={onLogOut}/>
-            }
-        
+            {userInfo && (
+                <div className="flex items-center gap-5">
+                    {/* VIP Logic: Sirf tab dikhao jab showSettings true ho */}
+                    {showSettings && (
+                        <button 
+                            onClick={() => navigate("/update-profile")}
+                            className="text-[13px] font-semibold text-black bg-slate-100 px-4 py-1.5 rounded-full hover:bg-black hover:text-white transition-all duration-300 border border-blue-100 active:scale-95"
+                        >
+                            Settings
+                        </button>
+                    )}
+                    
+                    <ProfileInfo userInfo={userInfo} onLogOut={onLogOut}/>
+                </div>
+            )}
         </div>
-       
-
-        </>
     )
 }

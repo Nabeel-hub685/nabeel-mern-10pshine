@@ -97,7 +97,8 @@ export default function Login({ showToastMsgHandler }) {
 
 
             <PasswordInput value={password}
-              onChange={(e) => { setPassword(e.target.value) }}
+              onChange={(e) => { setPassword(e.target.value)  }}
+              placeholder={"Enter your Password"}
             />
             {/* Forgot Password Link */}
             <div className='flex justify-end mt-1 mb-2 mr-6'>

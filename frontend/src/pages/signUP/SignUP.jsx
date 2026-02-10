@@ -111,6 +111,7 @@ const navigate = useNavigate();
             <PasswordInput
               value={password}
               onChange={(e) => { setPassword(e.target.value) }}
+              placeholder={"Enter your Password"}
             />
 
             {/* validation para ! */}
