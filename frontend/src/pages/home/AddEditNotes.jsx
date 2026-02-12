@@ -4,7 +4,7 @@ import { MdClose } from 'react-icons/md'
 import { API_BASE_URL } from '../../utils/contants'
 
 // Rich Text Editor Imports
-import ReactQuill from 'react-quill-new'; 
+import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 
 export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, setNotes, type, getAllNotes, showToastMsgHandler }) {
@@ -55,6 +55,8 @@ export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, set
         }
     };
 
+
+
     const editNote = async () => {
         try {
             const response = await fetch(`${API_BASE_URL}edit-note/${noteData._id}`, {
@@ -103,13 +105,13 @@ export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, set
         <div>
             <div className='flex flex-col gap-2 '>
                 <div className='flex items-center w-full justify-between cursor-pointer text-sm'>
-                    <label className='text-xs text-slate-400 '>TITLE:</label>
-                    <MdClose className='cursor-pointer text-[20px] text-slate-400 hover:text-black'
+                    <label className='text-xs text-slate-400   uppercase font-bold'>TITLE:</label>
+                    <MdClose className='cursor-pointer text-[20px] text-slate-400 hover:text-black dark:hover:text-white'
                         onClick={closeModalHandler} />
                 </div>
                 <input
                     type="text"
-                    className='text-2xl text-slate-950 outline-none '
+                    className='text-2xl text-slate-950 outline-none  dark:text-white bg-transparent  '
                     placeholder='Go to give tutions from 6pm'
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
@@ -117,28 +119,31 @@ export default function AddEditNotes({ noteData, setOpenAddEditModal, notes, set
             </div>
 
             {/* Replaced textarea with ReactQuill */}
+            
             <div className='flex flex-col gap-2 mt-3'>
-                <label className='text-xs text-slate-400 '>CONTENT:</label>
-                <div className="bg-slate-50">
+                <label className='text-xs text-slate-400 font-bold'>CONTENT:</label>
+                {/* Container: Dark mode mein background aur border change hogi */}
+                <div className="bg-slate-50 dark:bg-[#1a2133] border dark:border-slate-800 rounded transition-colors dark:placeholder:text-slate-400">
                     <ReactQuill
                         theme="snow"
                         value={content}
-                        onChange={setContent} // Direct value update
+                        onChange={setContent}
                         modules={modules}
-                        placeholder="Content..."
-                        className="text-sm text-slate-950 outline-none"
+                        placeholder="Add Content here..."
+                        /* VIP Class: text-slate-950 light mode ke liye aur dark:text-slate-100 dark mode ke liye */
+                        className="text-sm text-slate-950 dark:text-slate-100 outline-none dark:placeholder:text-slate-400"
                     />
                 </div>
             </div>
 
             <div className='mt-10'> {/* Tags ko thora niche kiya toolbar ki wajah se */}
-                <label className='text-xs text-slate-400'>Tags:</label>
+                <label className='text-xs text-slate-400 font-bold'>Tags:</label>
                 <TagInput tags={tags} setTags={setTags} />
             </div>
 
             {error && <p className='text-red-500 text-sm mt-1.5 '>{error}</p>}
 
-            <button className='bg-blue-600 font-medium mt-3.5 p-3 w-full text-sm border text-white rounded hover:bg-blue-700 transition-all duration-300 cursor-pointer'
+            <button className='bg-blue-600 font-medium mt-3.5 p-3 w-full text-sm border text-white rounded hover:bg-blue-700 transition-all duration-300 cursor-pointer dark:border-none'
                 onClick={handleAddEditNotes}>
                 {type === "add" ? "Add" : "Update Note"}
             </button>

@@ -22,25 +22,33 @@ export default function ToastMessage({ isShown, message, type, onClose }) {
 
     return (
 
-        <div className={`absolute top-20 right-7 transition-all duration-300 ${isShown ? 'opacity-100 ' : 'opacity-0'
-            } `} >
-
-            <div className={`min-w-52 bg-white border border-slate-200 shadow-2xl rounded-md after:w-1 after:h-full ${type === "delete" ? "after:bg-red-500" : "after:bg-green-500"} mb-4 after:absolute after:top-0 after:left-0 after:rounded-l-lg `}>
+        <div className={`fixed top-20 right-7 transition-all duration-300 ${isShown ? 'opacity-100' : 'opacity-0'} z-50`}>
+            {/* Main Container*/}
+            <div className={`min-w-52 bg-white dark:bg-[#0e1321] border border-slate-200 dark:border-slate-800 shadow-2xl rounded-md relative overflow-hidden
+        ${type === "delete" ? "after:bg-red-500" : "after:bg-green-500"} 
+        mb-4 after:w-1 after:h-full after:absolute after:top-0 after:left-0 after:rounded-l-lg`}>
 
                 <div className='flex items-center gap-3 py-2 px-4 '>
+                    {/* Icon Circle*/}
+                    <div className={`flex items-center justify-center w-9 h-9 rounded-full 
+                ${type === "delete" ? "bg-red-100 dark:bg-red-500/20" : "bg-green-100 dark:bg-green-500/20"}`}>
 
-                    <div className={`flex items-center justify-center w-9 h-9 rounded-full  ${type === "delete" ? "bg-red-100" : "bg-green-100"}`}>
-
-                        {type === 'delete' ? <MdDeleteOutline className="text-red-500 text-xl" /> :
-                            <LuCheck
-                                className="text-xl text-green-500"
-                            />}
-
+                        {type === 'delete' ? (
+                            <MdDeleteOutline className="text-red-500 text-xl" />
+                        ) : (
+                            <LuCheck className="text-xl text-green-500" />
+                        )}
                     </div>
-                    <p className='text-sm text-slate-800'>{message}</p>
+
+                    {/* Message Text: Dark mode mein text white ho jayega */}
+                    <p className='text-sm text-slate-800 dark:text-slate-200 font-medium'>
+                        {message}
+                    </p>
                 </div>
             </div>
-        </div >
+        </div>
+
+
 
     )
 }

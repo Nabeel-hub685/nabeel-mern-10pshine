@@ -52,11 +52,12 @@ export default function ResetPassword({ showToastMsgHandler }) {
 
     return (
         <>
+        <div className=' h-screen bg-white dark:bg-[#0e1321] flex flex-col overflow-hidden'>
             <NavBar />
             <div className='flex items-center justify-center mt-22 drop-shadow'>
-                <div className='w-96 rounded bg-white px-7 py-10'>
+                <div className='w-96 rounded bg-white px-7 py-10 dark:bg-[#111827] dark:border dark:border-slate-800'>
                     <form onSubmit={handleResetPassword}>
-                        <h4 className='text-2xl mb-7'>Reset Password</h4>
+                        <h4 className='text-2xl mb-7 dark:text-white'>Reset Password</h4>
 
                         <p className='text-[13px] text-slate-500 mb-4'>
                             OTP sent to: <b>{email}</b>
@@ -65,7 +66,7 @@ export default function ResetPassword({ showToastMsgHandler }) {
                         <input 
                             type="text" 
                             placeholder='Enter 6-digit OTP' 
-                            className='w-full focus:border-blue-600 text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none'
+                            className='w-full focus:border-blue-600 text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none dark:text-white dark:border-slate-800'
                             value={otp}
                             onChange={(e) => setOtp(e.target.value)}
                         />
@@ -83,6 +84,7 @@ export default function ResetPassword({ showToastMsgHandler }) {
                         </button>
                     </form>
                 </div>
+            </div>
             </div>
         </>
     );

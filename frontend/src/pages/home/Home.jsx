@@ -13,10 +13,12 @@ import { IoMdClose } from 'react-icons/io'
 
 export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHandler }) {
 
-
+const [query, setQuery] = useState("")
   const [notes, setNotes] = useState([])
   const [userInfo, setUserInfo] = useState("");
+  const [isLoading, setIsLoading] = useState(false); // Shuru mein false
 
+  console.log(query)
   const [openAddEditModal, setOpenAddEditModal] = useState({
 
     isShown: false,
@@ -52,7 +54,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
     if (!query || query.trim() === "") {
       return getAllNotes(); // Agar search khali hai toh saare notes wapas le aao
     }
-
+setIsLoading(true);
     try {
 
       const response = await fetch(`${API_BASE_URL}search-notes?search=${query}`, {
@@ -73,6 +75,9 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
     }
     catch (error) {
       console.error("Internal Server Error vro!", error);
+    }
+    finally{
+      setIsLoading(false)
     }
 
   }
@@ -107,6 +112,7 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
 
   //gettting notes api call
   const getAllNotes = async () => {
+    setIsLoading(true);
     try {
       const response = await fetch(`${API_BASE_URL}get-all-notes`, {
         method: "GET",
@@ -127,6 +133,9 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
       console.error("Error fetching notes:", error);
       setNotes([]);
     }
+    finally {
+    setIsLoading(false); 
+  }
   }
 
 
@@ -203,10 +212,10 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
   return (
     // <div >THis is home component!! </div>
     <>
-      <NavBar userInfo={userInfo} searchHandler={searchHandler} isSearchNeeded={true} />
+      <NavBar userInfo={userInfo} searchHandler={searchHandler} isSearchNeeded={true} query={query} setQuery={setQuery} setIsLoading={setIsLoading}  />
 
       {notes.length > 0 ? (
-        <div className='container mx-auto px-14 py-8 '>
+        <div className='container mx-auto px-14 py-8 min-h-screen bg-white dark:bg-[#0e1321] transition-colors duration-300" '>
 
           <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 '>
 
@@ -235,10 +244,17 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
           </div>
 
         </div>
-      ) : (<EmptyCard setOpenAddEditModal={setOpenAddEditModal} />)}
+      ) : ( isLoading ? (
+  <div className="flex justify-center items-center h-[88.2vh] dark:bg-[#0e1321]">
+  
+    <p className="text-slate-500 dark:text-slate-400">Loading notes...</p> 
+  </div>
+)  : (
+  <EmptyCard setOpenAddEditModal={setOpenAddEditModal} query={query}  />
+))}
 
 
-      <button className='w-16 h-16 flex items-center justify-center rounded-2xl bg-blue-600 absolute right-3 bottom-3 hover:bg-blue-700  drop-shadow cursor-pointer transition-all ease-in-out duration-300 fixed '
+      {notes.length>0 && <button className='w-16 h-16 flex items-center justify-center rounded-2xl bg-blue-600 absolute right-3 bottom-3 hover:bg-blue-700  drop-shadow cursor-pointer transition-all ease-in-out duration-300 fixed '
         onClick={() => {
           setOpenAddEditModal({
             isShown: true,
@@ -248,39 +264,42 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
         }}>
 
 
-        <MdAdd className='text-[30px] text-white ' />
+          <MdAdd className='text-[30px] text-white ' />
 
-      </button>
+      </button>}
 
 
       {/* for adding and editing notes */}
+      
+
       <Modal
+  isOpen={openAddEditModal.isShown}
+  onRequestClose={() => { }}
+  style={{
+    overlay: {
+      backgroundColor: "rgba(0,0,0,0.6)",
+      zIndex: 999,
+    },
+  }}
+  contentLabel=""
+  /* VIP: Sirf background aur border classes add ki hain */
+  className="w-[40%] max-md:w-[80%] max-sm:w-[90%] max-h-[90%] bg-white dark:bg-[#0e1321] border dark:border-slate-800 rounded mx-auto mt-15 p-5 overflow-auto outline-none transition-colors duration-300"
+>
+  <AddEditNotes 
+    noteData={openAddEditModal.data}
+    setOpenAddEditModal={setOpenAddEditModal}
+    notes={notes} 
+    setNotes={setNotes}
+    type={openAddEditModal.type}
+    getAllNotes={getAllNotes}
+    showToastMsgHandler={showToastMsgHandler} 
+  />
+</Modal>
 
-        isOpen={openAddEditModal.isShown}
-        onRequestClose={() => { }}
-        style={{
-          overlay: {
-            backgroundColor: "rgba(0,0,0,0.6)",
-             zIndex: 999,
-          },
-        }}
-
-        contentLabel=""
-        className="w-[40%] max-h-[90%] bg-white rounded mx-auto mt-15 p-5 overflow-auto "
-      >
-
-        <AddEditNotes noteData={openAddEditModal.data}
-          setOpenAddEditModal={setOpenAddEditModal}
-          notes={notes} setNotes={setNotes}
-          type={openAddEditModal.type}
-          getAllNotes={getAllNotes}
-          showToastMsgHandler={showToastMsgHandler} />
-
-      </Modal>
+     
 
 
       {/* for viewing note details */}
-
       <Modal
         isOpen={viewNote.isShown}
         onRequestClose={() => setViewNote({ isShown: false, data: null })}
@@ -290,40 +309,50 @@ export default function Home({ showToastMsgHandler, showToastMsg, CloseToastHand
             zIndex: 999,
           },
         }}
-       
-        className="w-[90%] md:w-[60%] lg:w-[45%] max-h-[85%] bg-white rounded-lg mx-auto mt-20 p-6 md:p-10 overflow-auto relative shadow-2xl"
+        /* Modal Box: Dark background aur border add ki hai */
+        className="w-[90%] md:w-[60%] lg:w-[45%] max-h-[85%] bg-white dark:bg-[#0e1321] rounded-lg mx-auto mt-20 p-6 md:p-10 overflow-auto relative shadow-2xl dark:border dark:border-slate-800 transition-colors duration-300"
       >
         <button
-          className="absolute top-4 right-4 text-slate-400 hover:text-black transition-colors"
+          /* Close Button: Dark mode mein text white ho jayega */
+          className="absolute top-4 right-4 text-slate-400 hover:text-black dark:hover:text-white transition-colors"
           onClick={() => setViewNote({ isShown: false, data: null })}
         >
           <IoMdClose className="text-2xl hover:cursor-pointer" />
         </button>
 
         <div className="flex flex-col gap-2">
-          <h2 className="text-2xl font-bold text-slate-800 break-words">{viewNote.data?.title}</h2>
-          <span className="text-[16] text-slate-600">
+          {/* Title: Dark mode mein white text */}
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-white break-words">
+            {viewNote.data?.title}
+          </h2>
+
+          <span className="text-[16] text-slate-600 dark:text-slate-400">
             {viewNote.data?.createdAt ? formatDate(viewNote.data.createdAt) : ""}
           </span>
 
-          {/* Content Area with Proper Wrapping */}
-          <div className="mt-4 border-t border-slate-100 pt-4">
+          {/* Content Area: Border aur text color dark theme ke mutabiq */}
+          <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-4">
             <div
-              className="text-slate-600 text-sm leading-relaxed break-words whitespace-normal quill-content"
+              className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed break-words whitespace-normal quill-content"
               dangerouslySetInnerHTML={{ __html: viewNote.data?.content || "" }}
-             
             />
           </div>
 
+          {/* Tags: Light mode mein wahi blue aur dark mein aapka bataya hua combination */}
           <div className="flex gap-2 mt-6 flex-wrap">
             {viewNote.data?.tags.map((tag, index) => (
-              <span key={index} className="text-blue-600 text-xs bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+              <span
+                key={index}
+                className="text-blue-600 bg-blue-50 border border-blue-100 dark:bg-[#12171f] dark:text-blue-300 dark:border-blue-800/50 text-xs px-3 py-1 rounded-full"
+              >
                 #{tag}
               </span>
             ))}
           </div>
         </div>
       </Modal>
+
+
 
 
       <ToastMessage
