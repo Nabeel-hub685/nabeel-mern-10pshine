@@ -46,17 +46,18 @@ export default function ForgetPassword() {
     };
 
     return (
-        <>
+        <> 
+        <div className=' h-screen bg-white dark:bg-[#0e1321] flex flex-col overflow-hidden'>
             <NavBar />
-            <div className='flex items-center justify-center mt-22 drop-shadow'>
-            <div className='w-96  rounded bg-white px-7 py-10 '>
+            <div className='flex items-center justify-center mt-22 drop-shadow '>
+            <div className='w-96  rounded bg-white px-7 py-10 dark:bg-[#111827] dark:border dark:border-slate-800'>
                 <form onSubmit={handleForgotPassword}>
-                    <h4 className='text-2xl mb-7 '>Forgot Password ?</h4>
+                    <h4 className='text-2xl mb-7 dark:text-white'>Forgot Password ?</h4>
 
                     <input 
                         type="email" 
                         placeholder='Enter your Email' 
-                        className='w-full focus:border-blue-600 text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none '
+                        className='w-full focus:border-blue-600 text-sm bg-transparent border-[1.5px] border-slate-200 px-5 py-3 rounded mb-4 outline-none dark:text-white dark:border-slate-800 '
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                     />
@@ -67,7 +68,7 @@ export default function ForgetPassword() {
                         Send OTP
                     </button>
 
-                    <p className='text-sm text-center mt-4 whitespace-pre-wrap'>
+                    <p className='text-sm text-center mt-4 whitespace-pre-wrap dark:text-white'>
                         Remember your password?{"     "}
                         <span className='font-medium text-blue-600 underline cursor-pointer' onClick={() => navigate("/login")}>
                             Login!
@@ -75,6 +76,7 @@ export default function ForgetPassword() {
                     </p>
                 </form>
             </div>
+        </div>
         </div>
 
         </>)

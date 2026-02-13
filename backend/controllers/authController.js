@@ -49,6 +49,8 @@ export const createAccount = async (req, res) => {
             error: false,
             newUser,
             accessToken,
+            username,
+            email,
             message: "Registration Successful Bhaai!"
         });
     } catch (error) {
@@ -186,23 +188,7 @@ export const resetPassword = async (req, res) => {
 
 export const getUserDetails = async (req, res) => {
      console.log("this is get user bro !")
-    // try {
-    //     const { user } = req.user;
-
-    //     if (!user) {
-    //         return res.status(404).json({ error: true, message: "User not found!" });
-    //     }
-
-    //     return res.status(200).json({
-    //         error: false,
-    //         user,
-    //         message: "User fetched successfully!"
-    //     });
-
-    // } catch (error) {
-    //     return res.status(500).json({ error: true, message: "Internal Server Error while fetching user!" });
-    // }
-
+    
     
     try {
         const { user } = req.user; // Token se ID nikalne ke liye
