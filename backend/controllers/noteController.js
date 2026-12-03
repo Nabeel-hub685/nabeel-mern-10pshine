@@ -8,7 +8,7 @@ export const addNote = async (req, res) => {
         const { title, content, tags } = req.body;
 
         const user = req.user;
-        console.log("user in add note route:", user.user._id);
+        // console.log("user in add note route:", user.user._id);
 
         if (!title) {
             return res.status(400).json({ error: true, message: "Note title is required!" })
@@ -27,11 +27,11 @@ export const addNote = async (req, res) => {
         });
 
         console.log("helloo after new note created")
-        console.log(newNote)
+        // console.log(newNote)
 
         await newNote.save();
 
-        console.log("after saving new note")
+        // console.log("after saving new note")
 
         return res.status(201).json({
             error: false,
@@ -51,7 +51,7 @@ export const getAllNotes = async (req, res) => {
     try {
         const { user } = req.user;
         const notes = await Note.find({ userId: user._id }).sort({ isPinned: -1, createdAt: -1  });
-        console.log(notes)
+        // console.log(notes)
 
         return res.status(200).json({
             error: false,
@@ -71,14 +71,14 @@ export const editNote = async (req, res) => {
         const noteId = req.params.noteId;
         const { title, content, tags, isPinned } = req.body;
         const { user } = req.user;
-        console.log(user)
+        
 
         if (!title && !content && !tags) {
             return res.status(400).json({ error: true, message: "At least one field (title, content, tags) is required to update!" });
         }
 
         const note = await Note.findOne({ _id: noteId, userId: user._id });
-        console.log(note)
+        
 
         if (!note) {
             return res.status(404).json({ error: true, message: "Note not found!" });
@@ -161,9 +161,9 @@ export const searchNotes = async (req, res) => {
     try {
         const { user } = req.user;
         const { search } = req.query;
-        console.log(user)
+        // console.log(user)
 
-        console.log("search==" , search)
+        
 
         if (!search) {
             return res.status(400).json({ error: true, message: "Search query is required!" });

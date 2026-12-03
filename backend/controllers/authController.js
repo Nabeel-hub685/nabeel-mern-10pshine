@@ -8,7 +8,7 @@ console.log(bcrypt)
 
 export const createAccount = async (req, res) => {
     // index.js se create-account wali poori logic yahan copy-paste kar dein
-    console.log("post method callled")
+  
     try {
 
         const { username, email, password } = req.body;
@@ -75,7 +75,7 @@ export const login = async (req, res) => {
         }
 
         const userInfo = await User.findOne({ email: email });
-        console.log(userInfo)
+     
         
 
         if (!userInfo) {

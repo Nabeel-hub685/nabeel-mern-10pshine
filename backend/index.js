@@ -14,7 +14,7 @@ import authRoutes from "./routes/authRoutes.js";
 import noteRoutes from "./routes/noteRoutes.js";
 
 
-const app = express();
+ const app = express();
 
 // middlewares! Ye hamesha routes se upar hone chahiye 
 app.use(express.json()); // Ye line zaroori hai req.body ke liye
@@ -45,9 +45,14 @@ app.get("/", (req, res) => {
 
 
 
-app.listen(process.env.PORT, () => {
-    console.log(`express server started listening on port ${process.env.PORT}`);
-});
+
+
+if (process.env.NODE_ENV !== 'test'){
+const server = app.listen(process.env.PORT || 8000, () => {
+    console.log(`Server started on port ${process.env.PORT}`);
+})};
+
+export default app; 
 
 
 
