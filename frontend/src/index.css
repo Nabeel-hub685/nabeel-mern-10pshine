@@ -1,0 +1,56 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base{
+
+    html{
+        font-family:'Poppins' , 'sans-serif';
+
+    }
+
+    body{
+        background-color: #fdfeff;
+        overflow-x: hidden;
+
+    }
+}
+
+
+/* Dark Mode specifically for React Quill */
+.dark .ql-toolbar {
+    background-color: #1e293b !important; /* Toolbar background */
+    border-color: #334155 !important;
+}
+
+.dark .ql-container {
+    border-color: #334155 !important;
+}
+
+.dark .ql-editor {
+    color: #f1f5f9 !important; /* Text color inside editor */
+}
+
+.dark .ql-stroke {
+    stroke: #94a3b8 !important; /* Toolbar icons */
+}
+
+.dark .ql-picker {
+    color: #94a3b8 !important;
+}
+
+/* Dark Mode styling for React Quill Placeholder */
+.dark .ql-editor.ql-blank::before {
+    color: #94a3b8 !important; /* text-slate-400 se match karega */
+    font-style: italic; 
+    opacity: 0.6; 
+}
+
+/* Optional: Agar aap light mode mein bhi change karna chahte hain */
+.ql-editor.ql-blank::before {
+    color: #64748b; 
+    font-style: italic;
+}
